@@ -25,7 +25,7 @@ jobs:
         env:
           SOLIS_KEY_ID: ${{ secrets.SOLIS_KEY_ID }}
           SOLIS_KEY_SECRET: ${{ secrets.SOLIS_KEY_SECRET }}
-          SOLIS_API_URL: ${{ secrets.SOLIS_API_URL }}
+          SOLIS_API_URL: "https://www.soliscloud.com:13333"
           PVOUTPUT_API_KEY: ${{ secrets.PVOUTPUT_API_KEY }}
           PVOUTPUT_SYSTEM_ID: ${{ secrets.PVOUTPUT_SYSTEM_ID }}
         run: python solis_to_pvoutput.py
