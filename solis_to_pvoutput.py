@@ -9,7 +9,7 @@ import requests
 
 SOLIS_KEY_ID = os.environ["SOLIS_KEY_ID"]
 SOLIS_KEY_SECRET = os.environ["SOLIS_KEY_SECRET"]
-SOLIS_API_URL = os.environ["SOLIS_API_URL"]
+SOLIS_API_URL = "https://www.soliscloud.com:13333"
 PVOUTPUT_API_KEY = os.environ["PVOUTPUT_API_KEY"]
 PVOUTPUT_SYSTEM_ID = os.environ["PVOUTPUT_SYSTEM_ID"]
 
