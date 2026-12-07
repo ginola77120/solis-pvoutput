@@ -1,0 +1,31 @@
+name: SolisCloud vers PVOutput
+
+on:
+  schedule:
+    # Toutes les 15 minutes entre 6h et 21h UTC (adapté au quota gratuit en dépôt privé)
+    - cron: "*/15 6-21 * * *"
+  workflow_dispatch: # Permet de lancer un test manuellement
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer requests
+        run: pip install requests
+
+      - name: Exécuter le script
+        env:
+          SOLIS_KEY_ID: ${{ secrets.SOLIS_KEY_ID }}
+          SOLIS_KEY_SECRET: ${{ secrets.SOLIS_KEY_SECRET }}
+          SOLIS_API_URL: ${{ secrets.SOLIS_API_URL }}
+          PVOUTPUT_API_KEY: ${{ secrets.PVOUTPUT_API_KEY }}
+          PVOUTPUT_SYSTEM_ID: ${{ secrets.PVOUTPUT_SYSTEM_ID }}
+        run: python solis_to_pvoutput.py
